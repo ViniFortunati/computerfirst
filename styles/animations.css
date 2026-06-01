@@ -1,0 +1,245 @@
+/**
+ * @file animations.css
+ * @description All keyframe animations, entrance/exit transitions,
+ *              celebration effects, and microinteraction helpers.
+ *              All animations respect prefers-reduced-motion via tokens.
+ */
+
+/* ─── Entrance / Exit ───────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes viewFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes viewFadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-12px); }
+}
+
+@keyframes modalSlideIn {
+  from { opacity: 0; transform: scale(0.88) translateY(24px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(60px) scale(0.9); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes toastSlideOut {
+  from { opacity: 1; transform: translateX(0) scale(1); }
+  to   { opacity: 0; transform: translateX(60px) scale(0.9); }
+}
+
+@keyframes bounceUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(24px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ─── Attention / Celebration ───────────────────────────────────────── */
+@keyframes bounceIn {
+  0%   { transform: scale(0.3); opacity: 0; }
+  50%  { transform: scale(1.08); opacity: 1; }
+  70%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.05); }
+}
+
+@keyframes bobble {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20%       { transform: rotate(-6deg); }
+  40%       { transform: rotate(6deg); }
+  60%       { transform: rotate(-4deg); }
+  80%       { transform: rotate(4deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-6px); }
+  80%       { transform: translateX(6px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(200%); }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* Star burst for XP reward */
+@keyframes starBurst {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  50%  { transform: scale(1.3) rotate(5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Success checkmark draw */
+@keyframes checkDraw {
+  from { stroke-dashoffset: 60; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Glow pulse for highlighted targets */
+@keyframes glowPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(79, 110, 247, 0);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(79, 110, 247, 0.25);
+  }
+}
+
+/* Ripple effect */
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+/* Cursor blink */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Loading dots */
+@keyframes loadingDot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; }
+  40%            { transform: scale(1); opacity: 1; }
+}
+
+/* ─── Animation Utility Classes ─────────────────────────────────────── */
+.anim-fade-in     { animation: fadeIn var(--transition-base) both; }
+.anim-slide-up    { animation: slideUp var(--transition-base) both; }
+.anim-slide-down  { animation: slideDown var(--transition-base) both; }
+.anim-bounce-in   { animation: bounceIn var(--transition-bounce) both; }
+.anim-wiggle      { animation: wiggle 0.5s ease-in-out; }
+.anim-shake       { animation: shake 0.5s ease-in-out; }
+.anim-pulse       { animation: pulse 1.8s ease-in-out infinite; }
+.anim-float       { animation: float 3s ease-in-out infinite; }
+.anim-spin        { animation: spin 0.7s linear infinite; }
+
+/* Staggered children */
+.anim-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.anim-stagger > *:nth-child(2) { animation-delay: 80ms; }
+.anim-stagger > *:nth-child(3) { animation-delay: 160ms; }
+.anim-stagger > *:nth-child(4) { animation-delay: 240ms; }
+.anim-stagger > *:nth-child(5) { animation-delay: 320ms; }
+.anim-stagger > *:nth-child(6) { animation-delay: 400ms; }
+
+/* ─── Target Highlight (used by engine to show what to click) ───────── */
+.task-highlight {
+  animation: glowPulse 1.5s ease-in-out infinite;
+  position: relative;
+}
+
+.task-highlight::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 3px solid var(--color-primary);
+  border-radius: inherit;
+  animation: glowPulse 1.5s ease-in-out infinite;
+  pointer-events: none;
+  border-radius: var(--radius-md);
+}
+
+/* Ripple on click */
+.ripple-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(79, 110, 247, 0.3);
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  margin-left: -5px;
+  animation: ripple 0.7s linear;
+  pointer-events: none;
+}
+
+/* Success state */
+.success-flash {
+  animation: successFlash 0.6s ease-out;
+}
+
+@keyframes successFlash {
+  0%   { box-shadow: 0 0 0 0 var(--color-success); }
+  50%  { box-shadow: 0 0 0 12px rgba(34, 197, 94, 0.3); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* Error state */
+.error-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* ─── Page transition system ────────────────────────────────────────── */
+.page-enter {
+  animation: viewFadeIn var(--transition-base) ease-out both;
+}
+
+.page-enter-right {
+  animation: slideLeft var(--transition-base) ease-out both;
+}
+
+.page-enter-left {
+  animation: slideRight var(--transition-base) ease-out both;
+}

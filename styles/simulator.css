@@ -1,0 +1,1016 @@
+/**
+ * @file simulator.css
+ * @description Visual styles for all four computer simulators:
+ *              Windows Desktop, Word Processor, Spreadsheet, Web Browser.
+ *              Styled to closely resemble real OS/applications.
+ */
+
+/* ═══════════════════════════════════════════════════════════════════════
+   SHARED SIMULATOR CHROME
+═══════════════════════════════════════════════════════════════════════ */
+.simulator-wrapper {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  border: 1.5px solid rgba(0,0,0,.18);
+  background: var(--color-surface);
+}
+
+.simulator-title-bar {
+  height: 32px;
+  background: #f3f3f3;
+  border-bottom: 1px solid #d0d0d0;
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 var(--space-3);
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.simulator-title-bar__icon {
+  font-size: 15px;
+  color: #0078D4;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.simulator-title-bar__title {
+  font-size: var(--text-xs);
+  color: #1a1a1a;
+  font-family: var(--font-body);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.simulator-title-bar__controls {
+  margin-left: auto;
+  display: flex;
+  align-self: stretch;
+}
+
+.simulator-title-bar__ctrl {
+  width: 46px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #333;
+  cursor: default;
+  transition: background var(--transition-fast);
+  user-select: none;
+}
+.simulator-title-bar__ctrl:hover { background: rgba(0,0,0,.08); }
+.simulator-title-bar__ctrl--close:hover { background: #c42b1c; color: white; }
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MODULE 1 — WINDOWS DESKTOP SIMULATOR
+═══════════════════════════════════════════════════════════════════════ */
+.win-desktop {
+  position: relative;
+  background: linear-gradient(160deg, #0a2a6e 0%, #1a4a9e 40%, #0d3a7a 100%);
+  min-height: 520px;
+  overflow: hidden;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Background decoration */
+.win-desktop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(100,160,255,.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(50,80,200,.1) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+/* Desktop icon grid */
+.win-desktop__icons {
+  flex: 1;
+  padding: var(--space-5);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 80px);
+  grid-auto-rows: 90px;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+/* Individual icon */
+.win-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+
+.win-icon:hover {
+  background: rgba(255,255,255,.1);
+}
+
+.win-icon:focus-visible {
+  border-color: rgba(255,255,255,.7);
+  background: rgba(255,255,255,.15);
+  outline: none;
+}
+
+.win-icon.selected {
+  background: rgba(79,110,247,.35);
+  border-color: rgba(255,255,255,.5);
+}
+
+.win-icon__img {
+  font-size: 40px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.4));
+  pointer-events: none;
+}
+
+.win-icon__label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: white;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0,0,0,.8);
+  line-height: var(--leading-snug);
+  pointer-events: none;
+  max-width: 72px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.win-icon__label.editing {
+  background: white;
+  color: var(--color-text-primary);
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-xs);
+  padding: 1px 4px;
+  min-width: 60px;
+  text-align: center;
+  outline: none;
+  text-shadow: none;
+}
+
+/* Context Menu */
+.win-context-menu {
+  position: absolute;
+  background: #f0f0f0;
+  border: 1px solid #bbb;
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 4px 12px rgba(0,0,0,.3);
+  min-width: 180px;
+  z-index: var(--z-overlay);
+  padding: 4px 0;
+  animation: scaleIn var(--transition-fast) both;
+  transform-origin: top left;
+}
+
+.win-context-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  font-size: 13px;
+  font-family: var(--font-body);
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  min-height: 32px;
+}
+.win-context-menu__item:hover {
+  background: #0066cc;
+  color: white;
+}
+
+.win-context-menu__separator {
+  height: 1px;
+  background: #ccc;
+  margin: 3px 8px;
+}
+
+.win-context-menu__item-icon {
+  font-size: 16px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Taskbar */
+.win-taskbar {
+  height: 44px;
+  background: rgba(0, 8, 20, 0.85);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255,255,255,.08);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  gap: var(--space-2);
+  flex-shrink: 0;
+  z-index: var(--z-raised);
+}
+
+.win-taskbar__start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: white;
+  transition: background var(--transition-fast);
+  font-size: 22px;
+}
+.win-taskbar__start:hover {
+  background: rgba(255,255,255,.12);
+}
+
+.win-taskbar__apps {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.win-taskbar__app {
+  height: 36px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 12px;
+  color: rgba(255,255,255,.8);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border: 1px solid transparent;
+}
+.win-taskbar__app:hover {
+  background: rgba(255,255,255,.1);
+}
+.win-taskbar__app.active {
+  background: rgba(255,255,255,.15);
+  border-color: rgba(255,255,255,.15);
+}
+
+.win-taskbar__tray {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0 var(--space-3);
+  color: rgba(255,255,255,.85);
+  font-size: 12px;
+  font-family: var(--font-body);
+}
+
+/* Window overlay */
+.win-window {
+  position: absolute;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(0,0,0,.2);
+  min-width: 320px;
+  min-height: 240px;
+  overflow: hidden;
+  z-index: var(--z-raised);
+  animation: scaleIn var(--transition-bounce) both;
+}
+
+.win-window__titlebar {
+  height: 32px;
+  background: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  color: white;
+  font-size: 13px;
+  font-weight: var(--weight-medium);
+  gap: var(--space-2);
+  cursor: move;
+}
+
+.win-window__controls {
+  margin-left: auto;
+  display: flex;
+  gap: 2px;
+}
+
+.win-window__ctrl-btn {
+  width: 28px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: rgba(255,255,255,.8);
+  border-radius: 3px;
+  transition: background var(--transition-fast);
+  cursor: pointer;
+}
+.win-window__ctrl-btn:hover { background: rgba(255,255,255,.2); }
+.win-window__ctrl-btn--close:hover { background: #e81123; color: white; }
+
+.win-window__body {
+  padding: var(--space-4);
+}
+
+/* File Explorer body */
+.win-explorer {
+  display: flex;
+  height: 300px;
+}
+
+.win-explorer__sidebar {
+  width: 140px;
+  border-right: 1px solid var(--color-border);
+  padding: var(--space-3);
+  background: var(--color-surface-2);
+  flex-shrink: 0;
+}
+
+.win-explorer__sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-2);
+  font-size: 12px;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  color: var(--color-text-primary);
+  transition: background var(--transition-fast);
+}
+.win-explorer__sidebar-item:hover { background: var(--color-surface-3); }
+.win-explorer__sidebar-item.active { background: var(--color-primary-light); }
+
+.win-explorer__content {
+  flex: 1;
+  padding: var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-content: start;
+  overflow-y: auto;
+}
+
+.win-file {
+  width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background var(--transition-fast);
+}
+.win-file:hover { background: var(--color-primary-light); }
+.win-file.selected { background: var(--color-primary-light); border-color: var(--color-primary); }
+.win-file.drag-over { background: var(--color-success-light); border-color: var(--color-success); }
+
+.win-file__img { font-size: 36px; }
+.win-file__name {
+  font-size: 11px;
+  text-align: center;
+  color: var(--color-text-primary);
+  line-height: var(--leading-snug);
+  word-break: break-word;
+}
+
+/* Drag placeholder */
+.win-file.dragging {
+  opacity: 0.4;
+}
+.win-drop-zone.drag-over {
+  background: var(--color-success-light) !important;
+  border: 2px dashed var(--color-success);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MODULE 2 — WORD PROCESSOR SIMULATOR
+═══════════════════════════════════════════════════════════════════════ */
+.word-app {
+  display: flex;
+  flex-direction: column;
+  height: 560px;
+  background: #f3f3f3;
+}
+
+/* Word toolbar */
+.word-toolbar {
+  background: white;
+  border-bottom: 1px solid #d0d0d0;
+  padding: var(--space-2) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.word-toolbar__group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: var(--space-3);
+  border-right: 1px solid #ddd;
+  margin-right: var(--space-2);
+}
+.word-toolbar__group:last-child {
+  border-right: none;
+}
+
+.word-toolbar__btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: var(--weight-bold);
+  font-family: var(--font-body);
+  color: #333;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border: 1px solid transparent;
+}
+.word-toolbar__btn:hover { background: #e8e8e8; border-color: #ccc; }
+.word-toolbar__btn.active { background: #cce5ff; border-color: #99caff; }
+
+.word-toolbar__select {
+  padding: 3px 6px;
+  font-size: 12px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  background: white;
+  cursor: pointer;
+  color: #333;
+}
+
+.word-toolbar__save-btn {
+  margin-left: auto;
+  background: var(--color-primary);
+  color: white;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+}
+.word-toolbar__save-btn:hover { background: var(--color-primary-dark); }
+
+/* Ruler */
+.word-ruler {
+  height: 20px;
+  background: #f3f3f3;
+  border-bottom: 1px solid #ccc;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.word-ruler::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 90px;
+  right: 90px;
+  height: 1px;
+  background: #999;
+}
+
+/* Document area */
+.word-canvas {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  padding: var(--space-5) var(--space-5);
+  background: #808080;
+}
+
+.word-page {
+  background: white;
+  width: 660px;
+  min-height: 800px;
+  padding: 60px 72px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.3);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.word-doc-area {
+  min-height: 100%;
+  outline: none;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #1a1a1a;
+  caret-color: #1a1a1a;
+  word-break: break-word;
+  white-space: pre-wrap;
+  position: relative;
+}
+
+.word-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: #1a1a1a;
+  vertical-align: text-bottom;
+  animation: cursorBlink 1.1s step-start infinite;
+}
+
+/* Word count bar */
+.word-statusbar {
+  height: 28px;
+  background: var(--color-primary-dark);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-5);
+  gap: var(--space-5);
+  color: rgba(255,255,255,.8);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* Save dialog */
+.word-save-dialog {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  animation: fadeIn var(--transition-fast);
+}
+
+.word-save-dialog__box {
+  background: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xl);
+  padding: var(--space-6);
+  width: 360px;
+  text-align: center;
+  animation: modalSlideIn var(--transition-bounce);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MODULE 3 — SPREADSHEET SIMULATOR
+═══════════════════════════════════════════════════════════════════════ */
+.excel-app {
+  display: flex;
+  flex-direction: column;
+  height: 560px;
+  background: white;
+}
+
+/* Excel toolbar */
+.excel-toolbar {
+  background: #217346;
+  padding: var(--space-2) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.excel-toolbar__title {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: white;
+  font-weight: var(--weight-medium);
+}
+
+.excel-toolbar__btn {
+  padding: var(--space-1) var(--space-3);
+  border-radius: 3px;
+  font-size: 12px;
+  color: rgba(255,255,255,.9);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+}
+.excel-toolbar__btn:hover { background: rgba(255,255,255,.15); }
+
+/* Formula bar */
+.excel-formulabar {
+  height: 32px;
+  background: white;
+  border-bottom: 1px solid #bbb;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.excel-formulabar__cell {
+  width: 70px;
+  height: 100%;
+  border-right: 1px solid #bbb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: var(--weight-semibold);
+  color: #217346;
+  font-family: var(--font-body);
+  padding: 0 var(--space-2);
+  background: #f5f5f5;
+  flex-shrink: 0;
+}
+
+.excel-formulabar__fx {
+  padding: 0 var(--space-3);
+  font-size: 13px;
+  color: #666;
+  font-style: italic;
+  border-right: 1px solid #bbb;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.excel-formulabar__value {
+  flex: 1;
+  padding: 0 var(--space-3);
+  font-size: 13px;
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* Grid */
+.excel-grid-wrapper {
+  flex: 1;
+  overflow: auto;
+  position: relative;
+}
+
+.excel-grid {
+  border-collapse: collapse;
+  font-family: var(--font-body);
+  font-size: 13px;
+  table-layout: fixed;
+}
+
+.excel-grid th {
+  background: #f5f5f5;
+  border: 1px solid #d0d0d0;
+  height: 22px;
+  min-width: 80px;
+  text-align: center;
+  font-weight: var(--weight-medium);
+  color: #444;
+  font-size: 12px;
+  position: sticky;
+  user-select: none;
+  cursor: default;
+}
+
+.excel-grid th:first-child {
+  width: 40px;
+  min-width: 40px;
+  left: 0;
+  z-index: 2;
+}
+
+.excel-grid th.header-row {
+  top: 0;
+  z-index: 3;
+}
+
+.excel-grid td {
+  border: 1px solid #d0d0d0;
+  height: 24px;
+  min-width: 80px;
+  padding: 0 var(--space-2);
+  color: var(--color-text-primary);
+  cursor: cell;
+  position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.excel-grid td:first-child {
+  background: #f5f5f5;
+  text-align: center;
+  color: #444;
+  font-weight: var(--weight-medium);
+  cursor: default;
+  font-size: 12px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.excel-grid td.selected {
+  background: #cce5ff !important;
+  border: 2px solid #217346;
+  outline: none;
+}
+
+.excel-grid th.col-selected {
+  background: #e0f0e8;
+  color: #217346;
+}
+
+.excel-grid tr.row-selected td:first-child {
+  background: #e0f0e8;
+  color: #217346;
+}
+
+.excel-cell-input {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #217346;
+  padding: 0 var(--space-2);
+  font-family: var(--font-body);
+  font-size: 13px;
+  background: white;
+  z-index: var(--z-raised);
+  outline: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   MODULE 4 — WEB BROWSER SIMULATOR
+═══════════════════════════════════════════════════════════════════════ */
+.browser-app {
+  display: flex;
+  flex-direction: column;
+  height: 560px;
+  background: #f1f3f4;
+}
+
+/* Tab bar */
+.browser-tabs {
+  background: #dee1e6;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-2) var(--space-3) 0;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.browser-tab {
+  height: 34px;
+  min-width: 140px;
+  max-width: 220px;
+  background: #e8eaed;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  gap: var(--space-2);
+  font-size: 12px;
+  color: #555;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  position: relative;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-bottom: none;
+}
+.browser-tab:hover { background: #f1f3f4; }
+.browser-tab.active {
+  background: white;
+  color: var(--color-text-primary);
+  border-color: #ccc;
+  z-index: 1;
+}
+
+.browser-tab__favicon { font-size: 14px; flex-shrink: 0; }
+.browser-tab__title { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.browser-tab__close {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 12px;
+  color: #888;
+  transition: background var(--transition-fast);
+  flex-shrink: 0;
+}
+.browser-tab__close:hover { background: #ccc; color: #333; }
+
+.browser-tab--new {
+  width: 32px;
+  min-width: 32px;
+  background: transparent;
+  justify-content: center;
+  font-size: 18px;
+  color: #555;
+}
+.browser-tab--new:hover { background: rgba(0,0,0,.05); }
+
+/* Nav bar */
+.browser-navbar {
+  height: 44px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.browser-nav-btn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  color: #555;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  flex-shrink: 0;
+}
+.browser-nav-btn:hover { background: #f0f0f0; color: #1a1a1a; }
+.browser-nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Address bar */
+.browser-addressbar {
+  flex: 1;
+  height: 34px;
+  background: #f1f3f4;
+  border: 1.5px solid #ddd;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  gap: var(--space-2);
+  cursor: text;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+.browser-addressbar.focused {
+  background: white;
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+}
+
+.browser-addressbar__lock { font-size: 13px; color: #5a9e5a; flex-shrink: 0; }
+
+.browser-addressbar__input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  outline: none;
+  font-family: var(--font-body);
+}
+.browser-addressbar__input::selection { background: var(--color-primary-light); }
+
+.browser-addressbar__go {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition-fast);
+}
+.browser-addressbar__go:hover { background: var(--color-primary-dark); }
+
+/* Page content area */
+.browser-content {
+  flex: 1;
+  overflow-y: auto;
+  background: white;
+  position: relative;
+}
+
+/* Loading bar */
+.browser-loading-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--color-primary);
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+  z-index: var(--z-raised);
+  transition: width 0.3s ease-out;
+}
+
+/* Simulated search page */
+.browser-page {
+  padding: var(--space-6) var(--space-7);
+  max-width: 700px;
+}
+
+.browser-page__search-bar {
+  display: flex;
+  align-items: center;
+  border: 2px solid #dfe1e5;
+  border-radius: var(--radius-full);
+  padding: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-6);
+  gap: var(--space-3);
+  box-shadow: var(--shadow-sm);
+}
+
+.browser-page__search-logo {
+  font-size: 22px;
+}
+
+.browser-page__search-text {
+  font-size: var(--text-md);
+  color: var(--color-text-primary);
+  flex: 1;
+}
+
+.browser-result {
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.browser-result:last-child { border-bottom: none; }
+
+.browser-result__url {
+  font-size: var(--text-xs);
+  color: var(--color-success-dark);
+  margin-bottom: var(--space-1);
+}
+
+.browser-result__title {
+  font-size: var(--text-xl);
+  color: #1a0dab;
+  cursor: pointer;
+  margin-bottom: var(--space-2);
+  font-weight: var(--weight-normal);
+}
+.browser-result__title:hover { text-decoration: underline; }
+
+.browser-result__desc {
+  font-size: var(--text-sm);
+  color: #4d5156;
+  line-height: var(--leading-relaxed);
+}
+
+/* Home page */
+.browser-homepage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-9) var(--space-5) var(--space-5);
+}
+
+.browser-homepage__logo {
+  font-size: 56px;
+  margin-bottom: var(--space-3);
+}
+
+.browser-homepage__title {
+  font-size: var(--text-4xl);
+  font-weight: var(--weight-normal);
+  margin-bottom: var(--space-5);
+  letter-spacing: -1px;
+  background: linear-gradient(90deg, #4285F4 0%, #EA4335 33%, #FBBC05 66%, #34A853 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.browser-homepage__links {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}

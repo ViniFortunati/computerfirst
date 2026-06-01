@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ComputerFirst — Aprenda a usar o computador de forma divertida e acessível" />
+  <title>ComputerFirst</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles (order matters) -->
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+  <link rel="stylesheet" href="styles/simulator.css" />
+</head>
+<body>
+
+  <!-- Skip to content for keyboard users -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
+
+  <!-- App Root -->
+  <div id="app" role="main">
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen" aria-live="polite" aria-label="Carregando ComputerFirst">
+      <div class="loading-screen__inner">
+        <div class="loading-screen__logo">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#4F6EF7"/>
+            <rect x="12" y="14" width="40" height="26" rx="3" fill="white" fill-opacity="0.9"/>
+            <rect x="24" y="40" width="16" height="4" rx="2" fill="white" fill-opacity="0.7"/>
+            <rect x="18" y="44" width="28" height="3" rx="1.5" fill="white" fill-opacity="0.5"/>
+            <circle cx="32" cy="27" r="6" fill="#4F6EF7"/>
+            <path d="M29 27L31.5 29.5L36 25" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1 class="loading-screen__title">ComputerFirst</h1>
+        <p class="loading-screen__subtitle">Preparando sua aventura...</p>
+        <div class="loading-screen__bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div class="loading-screen__bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Context Bar (persistent top bar, shown during modules) -->
+    <header id="context-bar" class="context-bar" role="banner" hidden>
+      <div class="context-bar__left">
+        <button id="btn-home" class="context-bar__home-btn" aria-label="Voltar para o início" title="Início">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 9.5L10 3L17 9.5V17H13V13H7V17H3V9.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="context-bar__module-info">
+          <span id="ctx-module-name" class="context-bar__module-name"></span>
+          <span id="ctx-task-label" class="context-bar__task-label"></span>
+        </div>
+      </div>
+      <div class="context-bar__center">
+        <div id="ctx-progress" class="context-bar__progress"></div>
+      </div>
+      <div class="context-bar__right">
+        <div class="context-bar__xp" aria-label="Pontos conquistados">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 1L9.8 5.8L15 6.2L11.2 9.5L12.5 14.5L8 11.8L3.5 14.5L4.8 9.5L1 6.2L6.2 5.8L8 1Z" fill="#F59E0B"/>
+          </svg>
+          <span id="ctx-xp" class="context-bar__xp-value">0</span>
+        </div>
+        <button id="btn-settings" class="context-bar__settings-btn" aria-label="Configurações">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.22 3.22l1.42 1.42M15.36 15.36l1.42 1.42M3.22 16.78l1.42-1.42M15.36 4.64l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content" tabindex="-1">
+      <!-- Router renders views here -->
+      <div id="view-container" class="view-container"></div>
+    </main>
+
+    <!-- Toast Notification Layer -->
+    <div id="toast-layer" class="toast-layer" role="status" aria-live="polite" aria-atomic="false"></div>
+
+    <!-- Modal Layer -->
+    <div id="modal-layer" class="modal-layer" role="dialog" aria-modal="true" hidden>
+      <div class="modal-backdrop"></div>
+      <div class="modal-box" tabindex="-1">
+        <div id="modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <!-- Hint Bubble -->
+    <div id="hint-bubble" class="hint-bubble" role="tooltip" hidden>
+      <div class="hint-bubble__icon" aria-hidden="true">💡</div>
+      <div id="hint-bubble-text" class="hint-bubble__text"></div>
+      <button id="hint-close" class="hint-bubble__close" aria-label="Fechar dica">×</button>
+    </div>
+
+  </div><!-- #app -->
+
+  <!-- Scripts (ES6 modules, loaded as entry point) -->
+  <script type="module" src="scripts/app.js"></script>
+
+</body>
+</html>
