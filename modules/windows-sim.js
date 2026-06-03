@@ -161,9 +161,30 @@ const TASKS = [
           { icon: '🖼️', label: 'Personalizar', action: 'personalize' }
         ]);
 
-        menuEl.style.left = `${e.clientX - container.getBoundingClientRect().left}px`;
-        menuEl.style.top  = `${e.clientY - container.getBoundingClientRect().top}px`;
-        container.querySelector('.win-desktop')?.appendChild(menuEl);
+        // Position relative to the desktop element (where menu is appended)
+        const desktopEl = container.querySelector('.win-desktop');
+        const desktopRect = (desktopEl || container).getBoundingClientRect();
+
+        // Calculate position and clamp so menu never goes off-screen
+        let x = e.clientX - desktopRect.left;
+        let y = e.clientY - desktopRect.top;
+
+        // Append first (hidden) so we can measure menu size
+        menuEl.style.visibility = 'hidden';
+        (desktopEl || container).appendChild(menuEl);
+
+        const menuW = menuEl.offsetWidth  || 180;
+        const menuH = menuEl.offsetHeight || 150;
+
+        // Clamp within desktop bounds with 8px margin
+        x = Math.min(x, desktopRect.width  - menuW - 8);
+        y = Math.min(y, desktopRect.height - menuH - 8);
+        x = Math.max(x, 8);
+        y = Math.max(y, 8);
+
+        menuEl.style.left       = `${x}px`;
+        menuEl.style.top        = `${y}px`;
+        menuEl.style.visibility = 'visible';
 
         // Listen for item clicks
         menuEl.querySelectorAll('[data-action]').forEach(item => {
